@@ -58,11 +58,25 @@ col1.metric("단일 진동수 에너지 편차", f"{sw_single:.2f}")
 col2.metric("진동수 변조 에너지 편차", f"{sw_mod:.2f}")
 col3.metric("정상파 편차 감소율", f"{reduction_pct:.1f}%")
 
-# 그래프 한글 폰트 설정
-for font_name in ["Malgun Gothic", "NanumGothic", "AppleGothic", "Noto Sans CJK KR", "DejaVu Sans"]:
-    if any(font_name.lower() in f.name.lower() for f in fm.fontManager.ttflist):
-        plt.rcParams["font.family"] = font_name
-        break
+# 그래프 한글 폰트 설정 (Streamlit Cloud 리눅스 나눔고딕 경로 지정)
+import os
+from matplotlib import font_manager as fm
+
+font_paths = [
+    "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
+    "/usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf",
+    "C:/Windows/Fonts/malgun.ttf",
+    "/System/Library/Fonts/AppleSDGothicNeo.ttc",
+]
+selected_font = next((p for p in font_paths if os.path.exists(p)), None)
+
+if selected_font:
+    fm.fontManager.addfont(selected_font)
+    font_prop = fm.FontProperties(fname=selected_font)
+    plt.rcParams["font.family"] = font_prop.get_name()
+else:
+    font_prop = None
+
 plt.rcParams["axes.unicode_minus"] = False
 
 # 그래프 생성 및 선 그리기
