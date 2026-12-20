@@ -7,11 +7,16 @@ import matplotlib.font_manager as fm
 st.set_page_config(page_title="초음파 정상파 억제 시뮬레이션", layout="centered")
 
 st.title("초음파 경계면 정상파 형성 및 진동수 변조 억제 시뮬레이션")
-st.markdown("""
-**20605 김서연 — 역학과 에너지 후속 탐구**  
-입사파와 경계면 반사파가 중첩될 때 발생하는 정상파(국소 과열)가  
-무작위 진동수 변조(Random Frequency Modulation)를 통해 어떻게 억제되는지 확인하는 시뮬레이션입니다.
-""")
+st.markdown(
+    """
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 14px; margin:6px 0 14px 0; border:1px solid #d0d7de; border-radius:8px; background-color:#f6f8fa; font-size:0.92rem;">
+      <span><strong>20605 김서연</strong> · 역학과 에너지 후속 탐구 시뮬레이션</span>
+      <a href="https://github.com/Owmr6/physics" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-weight:600; color:#0969da;">GitHub 코드 보기 →</a>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 # 사이드바에서 물리 변수 조절
 st.sidebar.header("물리 변수 설정")
