@@ -62,16 +62,47 @@ col2.metric("진동수 변조 에너지 편차", f"{sw_mod:.2f}")
 col3.metric("정상파 편차 감소율", f"{reduction_pct:.1f}%")
 
 # 그래프 그리기
-fig, ax = plt.subplots(figsize=(8, 4.5))
-ax.plot(x, energy_single, label="Single Frequency (Standing Wave)", color="#dc2626", linewidth=2)
-ax.plot(x, energy_mod, label=f"Random Freq Modulation (Δf={delta_f})", color="#2563eb", linewidth=2)
-ax.axvline(L, color="#333333", linestyle="--", label="Bone Boundary (x=10)")
-ax.set_title("Time-Averaged Wave Energy Distribution (E ∝ A²)")
-ax.set_xlabel("Position x (0: Source -> 10: Boundary)")
-ax.set_ylabel("Average Energy Density (Relative)")
-ax.legend(loc="upper left")
-ax.grid(True, alpha=0.3)
+# --- 그래프 한글 표시 및 번역 버전 출력 ---
+import matplotlib.font_manager as fm
+
+for font_name in ["Malgun Gothic", "NanumGothic", "AppleGothic", "Noto Sans CJK KR", "DejaVu Sans"]:
+    if any(font_name.lower() in f.name.lower() for f in fm.fontManager.ttflist):
+        plt.rcParams["font.family"] = font_name
+        break
+plt.rcParams["axes.unicode_minus"] = False
+
+# 기존 ax.set_title / ax.set_xlabel / ax.set_ylabel / ax.legend 부분을 아래로 교체
+ax.set_title("초음파 정상파 분포 비교 (억제 전 vs 억제 후)")
+ax.set_xlabel("위치 (mm)")
+ax.set_ylabel("상대 진폭 / 에너지")
+
+# 범례(legend) 라벨이 있다면 아래처럼 한글로 지정
+handles, labels = ax.get_legend_handles_labels()
+label_map = {
+    "Standing Wave": "정상파 (억제 전)",
+    "Before": "정상파 (억제 전)",
+    "Suppressed": "정상파 (억제 후)",
+    "After": "정상파 (억제 후)",
+    "Incident": "입사파",
+    "Reflected": "반사파",
+}
+new_labels = [label_map.get(lbl, lbl) for lbl in labels]
+if handles:
+    ax.legend(handles, new_labels, loc="best")
 
 st.pyplot(fig)
+# --- 그래프 아래 빨간선 / 파란선 한글 설명 ---
+st.markdown(
+    """
+    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; font-size:0.95rem;">
+      <div style="flex:1; min-width:240px; border-left:4px solid #e74c3c; padding:6px 10px;">
+        <strong>빨간선 (억제 전 정상파)</strong>: 단일 진동수 입사파와 경계면 반사파가 겹쳐 생긴 정상파입니다. 봉우리(배)가 높을수록 국소 과열 위험이 큽니다.
+      </div>
+      <div style="flex:1; min-width:240px; border-left:4px solid #2980b9; padding:6px 10px;">
+        <strong>파란선 (억제 후)</strong>: 같은 조건에서 진동수를 무작위로 변조해 정상파를 억제한 결과입니다. 선이 낮고 평평해질수록 과열이 줄어든 것입니다.
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
-st.info("왼쪽 슬라이더에서 **무작위 진동수 변조 폭(Δf)**을 0에서 점점 키워보면, 빨간색 선의 뾰족한 정상파 배(과열 지점)가 파란색 선처럼 평탄하게 억제되는 것을 확인할 수 있습니다.")
