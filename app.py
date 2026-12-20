@@ -96,10 +96,10 @@ st.markdown(
     """
     <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; font-size:0.95rem;">
       <div style="flex:1; min-width:240px; border-left:4px solid #e74c3c; padding:6px 10px;">
-        <strong>빨간선 (억제 전 정상파)</strong>: 단일 진동수 입사파와 경계면 반사파가 겹쳐 생긴 정상파입니다. 봉우리(배)가 높을수록 국소 과열 위험이 큽니다.
+        <strong>빨간선 (억제 전 정상파)</strong>: 단일 진동수 입사파와 경계면 반사파가 겹쳐 생긴 정상파입니다. 배가 높을수록 국소 과열 위험이 큽니다.
       </div>
       <div style="flex:1; min-width:240px; border-left:4px solid #2980b9; padding:6px 10px;">
-        <strong>파란선 (억제 후)</strong>: 같은 조건에서 진동수를 무작위로 변조해 정상파를 억제한 결과입니다. 선이 낮고 평평해질수록 과열이 줄어든 것입니다.
+        <strong>파란선 (억제 후)</strong>: 같은 조건에서 진동수를 변조해 정상파를 억제한 결과입니다. 선이 낮고 평평해질수록 과열이 줄어든 것입니다.
       </div>
     </div>
     """,
